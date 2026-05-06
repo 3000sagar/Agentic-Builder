@@ -1,0 +1,17 @@
+FROM node:20-alpine
+
+RUN apk add --no-cache \
+  python3 py3-pip \
+  bash git curl wget zip unzip \
+  build-base \
+  && pip3 install --break-system-packages \
+  fastapi uvicorn sqlalchemy alembic python-dotenv pydantic
+
+RUN npm install -g typescript ts-node @types/node vite create-react-app
+
+WORKDIR /workspace
+
+ENV HOME=/tmp
+ENV NPM_CONFIG_CACHE=/tmp/.npm
+
+CMD ["sh"]
